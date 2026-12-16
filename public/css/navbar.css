@@ -1,0 +1,394 @@
+/* ============================================================
+   NAVBAR.CSS — Top navigation bar + hamburger + sidebar drawer
+   PageTurn Bookstore
+   ============================================================ */
+
+/* ── Adjust sticky header to include the nav bar ─────────── */
+header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e6dfd5;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+/* Override old border-bottom on base header (navbar.css loads after style.css) */
+header {
+  border-bottom: none;
+}
+
+/* ── Header top stripe ───────────────────────────────────── */
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.7rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Hamburger button */
+.hamburger-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.hamburger-btn:hover {
+  background-color: #faf7f2;
+}
+
+.hamburger-line {
+  display: block;
+  width: 22px;
+  height: 2.5px;
+  background-color: #2b2623;
+  border-radius: 999px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+/* Animate to X when sidebar is open */
+.hamburger-btn.open .hamburger-line:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+.hamburger-btn.open .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+.hamburger-btn.open .hamburger-line:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* Logo */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #8c3b1a;
+  text-decoration: none;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  flex-shrink: 0;
+}
+
+.brand-logo-img {
+  height: 40px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* ── TOP NAVIGATION BAR (second stripe) ──────────────────── */
+.top-nav {
+  background-color: #2b2623;
+  border-top: 1px solid #3d322c;
+}
+
+.top-nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0;
+  overflow: visible;
+}
+
+/* Each nav link */
+.top-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1rem;
+  color: #c8b8ae;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  white-space: nowrap;
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.nav-logo-icon {
+  height: 20px;
+  width: auto;
+  display: inline-block;
+  vertical-align: middle;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.nav-logo-deals {
+  height: 22px;
+}
+
+.top-nav-link:hover,
+.top-nav-link.active {
+  color: #ffffff;
+  border-bottom-color: #b45309;
+  background-color: rgba(255,255,255,0.05);
+}
+
+.top-nav-admin {
+  margin-left: auto;
+  color: #f5a623;
+}
+.top-nav-admin:hover {
+  color: #ffc75f;
+  border-bottom-color: #f5a623;
+}
+
+/* ── DROPDOWN MENU ───────────────────────────────────────── */
+.top-nav-dropdown {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.dropdown-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.caret {
+  font-size: 0.7rem;
+  transition: transform 0.2s ease;
+}
+
+.top-nav-dropdown.open .caret {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 170px;
+  background-color: #ffffff;
+  border: 1px solid #e6dfd5;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  list-style: none;
+  z-index: 200;
+  padding: 0.4rem 0;
+  animation: dropDown 0.18s ease;
+}
+
+@keyframes dropDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.top-nav-dropdown.open .dropdown-menu {
+  display: block;
+}
+
+.dropdown-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.9rem;
+  color: #2b2623;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.12s ease;
+}
+
+.dropdown-item:hover {
+  background-color: #faf7f2;
+  color: #8c3b1a;
+}
+
+/* ── SIDEBAR (slide-in drawer from left) ─────────────────── */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 150;
+  backdrop-filter: blur(2px);
+}
+
+.sidebar-overlay.show {
+  display: block;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 290px;
+  background-color: #1e1a17;
+  color: #e8ddd6;
+  z-index: 160;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+}
+
+.sidebar.open {
+  transform: translateX(0);
+}
+
+/* Sidebar header row */
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.25rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e6dfd5;
+  flex-shrink: 0;
+}
+
+.sidebar-logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+.sidebar-logo-img {
+  height: 34px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.sidebar-close {
+  background: none;
+  border: none;
+  color: #2b2623;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+}
+
+.sidebar-close:hover {
+  background-color: #faf7f2;
+  color: #8c3b1a;
+}
+
+/* Sidebar search bar */
+.sidebar-search {
+  padding: 0.9rem 1.1rem 0.5rem;
+  flex-shrink: 0;
+}
+
+.sidebar-search input {
+  width: 100%;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid #3d322c;
+  border-radius: 8px;
+  background-color: #2b2623;
+  color: #e8ddd6;
+  font-size: 0.9rem;
+}
+
+.sidebar-search input::placeholder { color: #7a6a62; }
+
+.sidebar-search input:focus {
+  outline: 2px solid #b45309;
+  border-color: transparent;
+}
+
+/* Nav sections inside the sidebar */
+.sidebar-nav {
+  flex: 1;
+  padding: 0.5rem 0;
+}
+
+.sidebar-section-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #7a6a62;
+  padding: 0.9rem 1.25rem 0.3rem;
+  font-weight: 700;
+}
+
+.sidebar-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar-links li {
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+/* Each link/button inside the sidebar */
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.95rem;
+  color: #c8b8ae;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.sidebar-link:hover {
+  background-color: rgba(255,255,255,0.07);
+  color: #ffffff;
+}
+
+.sidebar-link.active-cat {
+  color: #f5a623;
+  background-color: rgba(245,166,35,0.08);
+  border-left: 3px solid #f5a623;
+}
+
+/* Sidebar footer */
+.sidebar-footer {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid #3d322c;
+  font-size: 0.75rem;
+  color: #5a4e48;
+  flex-shrink: 0;
+  line-height: 1.6;
+}
+
+/* ── RESPONSIVE: clean header & top-nav alignment on mobile/tablet ── */
+@media (max-width: 768px) {
+  .logo {
+    margin-right: auto;
+  }
+  .search-bar {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 500px) {
+  .header-action-btn {
+    display: none;   /* hide "Admin" text button on tiny screens */
+  }
+}

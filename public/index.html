@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Store</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/reviews.css" />
+  <link rel="stylesheet" href="css/bottom-nav.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+</head>
+<body>
+
+  <!-- 1. HEADER: Top bar with store name, search box, and cart button -->
+  <header>
+    <div class="header-container">
+
+      <!-- Hamburger button — opens the sidebar menu -->
+      <button class="hamburger-btn" id="hamburger-btn" type="button" aria-label="Open menu" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <a href="#" class="logo" id="logo-home" aria-label="Book Store Home">
+        <img src="images/logos/bookstore-logo.png" alt="Book Store" class="brand-logo-img" />
+      </a>
+
+      <div class="search-bar" id="search-bar">
+        <label for="search-input" class="visually-hidden">Search books</label>
+        <div class="search-input-wrap">
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Search"
+            autocomplete="off"
+          />
+          <button type="button" id="search-clear-btn" class="search-clear-btn" hidden aria-label="Clear search">✕</button>
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+            </svg>
+          </span>
+        </div>
+        <div id="search-dropdown" class="search-dropdown" hidden></div>
+      </div>
+
+      <div class="header-actions">
+        <a href="auth.html" id="header-auth-btn" class="header-action-btn">Login</a>
+        <a href="admin.html" class="header-action-btn">Admin</a>
+        <button id="cart-button" type="button">
+          🛒 Cart (<span id="cart-count">0</span>)
+        </button>
+      </div>
+    </div>
+
+    <!-- ── TOP NAVIGATION BAR (below the header stripe) ── -->
+    <nav class="top-nav" id="top-nav" aria-label="Category navigation">
+      <div class="top-nav-inner">
+        <a href="#" class="top-nav-link active" data-category="all">
+          <img src="images/logos/home-icon.png" alt="" class="nav-logo-icon" />
+          <span>Home</span>
+        </a>
+
+        <!-- Books dropdown -->
+        <div class="top-nav-dropdown">
+          <button class="top-nav-link dropdown-trigger" type="button">
+            <img src="images/logos/books-icon.png" alt="" class="nav-logo-icon" />
+            <span>Books</span>
+            <span class="caret">▾</span>
+          </button>
+          <ul class="dropdown-menu" role="menu">
+            <li><button class="dropdown-item" data-category="all"       role="menuitem">All Books</button></li>
+            <li><button class="dropdown-item" data-category="Fiction"   role="menuitem">📖 Fiction</button></li>
+            <li><button class="dropdown-item" data-category="Sci-Fi"    role="menuitem">🚀 Sci-Fi</button></li>
+            <li><button class="dropdown-item" data-category="Self-Help" role="menuitem">💡 Self-Help</button></li>
+            <li><button class="dropdown-item" data-category="Mystery"   role="menuitem">🔍 Mystery</button></li>
+            <li><button class="dropdown-item" data-category="Biography" role="menuitem">👤 Biography</button></li>
+            <li><button class="dropdown-item" data-category="History"   role="menuitem">🏛️ History</button></li>
+            <li><button class="dropdown-item" data-category="Comics"    role="menuitem">💬 Comics</button></li>
+          </ul>
+        </div>
+
+        <button type="button" class="top-nav-link" id="topnav-deals-btn">
+          <img src="images/logos/deals-icon.png" alt="" class="nav-logo-icon nav-logo-deals" />
+          <span>Deals &amp; Offers</span>
+        </button>
+        <button type="button" class="top-nav-link" id="topnav-track-btn">
+          <img src="images/logos/track-icon.png" alt="" class="nav-logo-icon" />
+          <span>Track Order</span>
+        </button>
+        <a href="admin.html" class="top-nav-link top-nav-admin">
+          <img src="images/logos/admin-icon.png" alt="" class="nav-logo-icon" />
+          <span>Admin Panel</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ══════════════════════════════════════════════════
+       SIDEBAR MENU — slides in from the left
+  ══════════════════════════════════════════════════ -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Site menu">
+    <div class="sidebar-header">
+      <span class="sidebar-logo">
+        <img src="images/logos/bookstore-logo.png" alt="Book Store" class="sidebar-logo-img" />
+      </span>
+      <button class="sidebar-close" id="sidebar-close" aria-label="Close menu">✕</button>
+    </div>
+
+    <!-- Search inside sidebar (mobile-friendly) -->
+    <div class="sidebar-search">
+      <input type="search" id="sidebar-search-input" placeholder="Search books…" />
+    </div>
+
+    <nav class="sidebar-nav">
+      <p class="sidebar-section-label">Browse</p>
+      <ul class="sidebar-links">
+        <li><button class="sidebar-link" data-category="all"><img src="images/logos/home-icon.png" alt="" class="nav-logo-icon" /> Home</button></li>
+        <li><button class="sidebar-link" data-category="all"><img src="images/logos/books-icon.png" alt="" class="nav-logo-icon" /> All Books</button></li>
+        <li><button class="sidebar-link" data-category="Fiction">📖 Fiction</button></li>
+        <li><button class="sidebar-link" data-category="Sci-Fi">🚀 Sci-Fi</button></li>
+        <li><button class="sidebar-link" data-category="Self-Help">💡 Self-Help</button></li>
+        <li><button class="sidebar-link" data-category="Mystery">🔍 Mystery</button></li>
+        <li><button class="sidebar-link" data-category="Biography">👤 Biography</button></li>
+        <li><button class="sidebar-link" data-category="History">🏛️ History</button></li>
+        <li><button class="sidebar-link" data-category="Comics">💬 Comics</button></li>
+      </ul>
+
+      <p class="sidebar-section-label">Account</p>
+      <ul class="sidebar-links">
+        <li><a class="sidebar-link" id="sidebar-auth-link" href="auth.html">🔐 Login / Sign Up</a></li>
+        <li><button class="sidebar-link" id="sidebar-open-cart">🛒 My Cart (<span id="sidebar-cart-count">0</span>)</button></li>
+        <li><button class="sidebar-link" id="sidebar-open-account">👤 My Account</button></li>
+        <li><button class="sidebar-link" id="sidebar-open-track"><img src="images/logos/track-icon.png" alt="" class="nav-logo-icon" /> Track Order &amp; Payment</button></li>
+      </ul>
+
+      <p class="sidebar-section-label">More</p>
+      <ul class="sidebar-links">
+        <li><a class="sidebar-link" href="admin.html"><img src="images/logos/admin-icon.png" alt="" class="nav-logo-icon" /> Admin Panel</a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <p>© 2026 BookShelf Store</p>
+      <p>Prices in Indian Rupees (₹)</p>
+    </div>
+  </aside>
+
+  <!-- 2. MAIN CONTENT: Everything in the middle of the page -->
+  <main>
+
+    <!-- Promotions & Discounts Showcase -->
+    <section id="promotions-section" class="promotions-section" aria-label="Promotions and discounts">
+      <div class="promo-section-head">
+        <div>
+          <h2>Promotions &amp; Discounts</h2>
+          <p>Tap a coupon to copy and apply it automatically in your cart</p>
+        </div>
+        <button type="button" id="filter-deals-pill" class="deals-filter-pill">🔥 Show Discounted Books Only</button>
+      </div>
+      <div id="promo-cards-grid" class="promo-cards-grid"></div>
+    </section>
+
+    <!-- Personalized Recommendations Shelf -->
+    <section id="recommendations-section" class="recommendations-section" aria-label="Recommended books">
+      <div class="rec-section-head">
+        <div>
+          <h2>Recommended For You</h2>
+          <p id="rec-subtitle" class="rec-subtitle">Top-rated picks curated for your shelf</p>
+        </div>
+      </div>
+      <div id="recommendations-grid" class="recommendations-grid"></div>
+    </section>
+
+    <!-- Book Catalog Section -->
+    <section id="catalog" class="catalog">
+      <div class="catalog-header-row">
+        <div>
+          <h2>Our Books</h2>
+          <p id="results-count" class="results-count">Loading catalog…</p>
+        </div>
+        <div class="catalog-controls">
+          <label class="instock-toggle">
+            <input type="checkbox" id="deals-only-checkbox" />
+            <span>On Sale</span>
+          </label>
+          <label class="instock-toggle">
+            <input type="checkbox" id="instock-only-checkbox" />
+            <span>In Stock Only</span>
+          </label>
+          <label for="sort-select" class="visually-hidden">Sort books</label>
+          <select id="sort-select" class="sort-select" aria-label="Sort books">
+            <option value="featured">Sort: Featured</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="rating_desc">Top Rated</option>
+            <option value="newest">Newest Arrivals</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Filter Buttons -->
+      <div id="category-filters" class="filters">
+        <button type="button" class="active" data-category="all">All</button>
+        <button type="button" data-category="Fiction">Fiction</button>
+        <button type="button" data-category="Sci-Fi">Sci-Fi</button>
+        <button type="button" data-category="Self-Help">Self-Help</button>
+        <button type="button" data-category="Mystery">Mystery</button>
+        <button type="button" data-category="Biography">Biography</button>
+        <button type="button" data-category="History">History</button>
+        <button type="button" data-category="Comics">Comics</button>
+      </div>
+
+      <!-- Book cards will be loaded from the backend API -->
+      <div id="book-list" class="book-grid">
+        <p>Loading books...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Cart Backdrop + Shopping Cart Panel -->
+  <div id="cart-backdrop" class="cart-backdrop"></div>
+  <aside id="cart-panel" class="cart-panel" aria-label="Shopping Cart">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button id="close-cart" type="button" aria-label="Close cart">&times;</button>
+    </div>
+
+    <ul id="cart-items" class="cart-items">
+      <!-- Cart items will appear here -->
+    </ul>
+
+    <!-- Smart Upsell Progress Banner -->
+    <div id="cart-upsell-banner" class="cart-upsell-banner" hidden></div>
+
+    <!-- Cross-sell Pair With Your Cart -->
+    <div id="cart-cross-sell" class="cart-cross-sell" hidden>
+      <p class="cart-cross-sell-title">Readers Also Added</p>
+      <div id="cart-cross-sell-list" class="cart-cross-sell-list"></div>
+    </div>
+
+    <div class="cart-footer">
+      <!-- Promo Code -->
+      <div class="promo-group">
+        <div class="promo-input-row">
+          <input type="text" id="promo-code-input" placeholder="Promo code (e.g. BOOK10)" aria-label="Promo code" />
+          <button type="button" id="apply-promo-btn">Apply</button>
+        </div>
+        <p id="promo-feedback" class="promo-feedback"></p>
+      </div>
+
+      <!-- Delivery Details -->
+      <div class="checkout-delivery-group">
+        <p class="checkout-section-label">Delivery Details</p>
+        <input type="text" id="checkout-name" placeholder="Recipient full name *" maxlength="60" />
+        <input type="tel" id="checkout-phone" placeholder="Phone number (10-15 digits) *" maxlength="20" />
+        <textarea id="checkout-address" rows="2" placeholder="Full delivery address & PIN code *" maxlength="250"></textarea>
+      </div>
+
+      <div class="payment-method-group">
+        <label for="payment-method">Payment Method</label>
+        <select id="payment-method">
+          <option value="Card">Card (Instant Demo)</option>
+          <option value="UPI">UPI (Instant Demo)</option>
+          <option value="Cash on Delivery">Cash on Delivery</option>
+        </select>
+      </div>
+
+      <div class="cart-summary-rows">
+        <p class="cart-subtotal-row" id="cart-subtotal-row" hidden>
+          <span>Subtotal</span>
+          <span id="cart-subtotal">₹0</span>
+        </p>
+        <p class="cart-discount-row" id="cart-discount-row" hidden>
+          <span>Discount (<span id="cart-discount-code"></span>)</span>
+          <span id="cart-discount-amount">-₹0</span>
+        </p>
+        <p class="cart-total">
+          <span>Total</span>
+          <strong id="cart-total">₹0</strong>
+        </p>
+      </div>
+
+      <p id="checkout-error" class="checkout-error" role="alert"></p>
+      <button id="checkout-button" type="button">Place Order</button>
+    </div>
+  </aside>
+
+  <!-- BOOK DETAIL MODAL (hidden until a book card is clicked) -->
+  <div id="book-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+
+      <button id="modal-close" class="modal-close" aria-label="Close">&times;</button>
+
+      <div class="modal-top">
+        <div id="modal-cover" class="modal-cover"></div>
+        <div class="modal-info">
+          <span id="modal-category" class="book-category"></span>
+          <h2 id="modal-title" class="modal-title"></h2>
+          <p id="modal-author" class="modal-author"></p>
+          <div id="modal-avg-rating" class="modal-avg-rating"></div>
+          <p id="modal-stock" class="modal-stock"></p>
+          <p id="modal-description" class="modal-description"></p>
+          <p id="modal-price" class="modal-price"></p>
+          <div class="modal-actions-row">
+            <button id="modal-add-to-cart" class="add-to-cart-btn" type="button">Add to Cart</button>
+            <button id="modal-sample-btn" class="modal-sample-btn" type="button">📖 Read Sample</button>
+            <button id="modal-wishlist-btn" class="modal-wishlist-btn" type="button">♡ Wishlist</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upsell & Cross-sell Section -->
+      <div id="modal-cross-sell" class="modal-cross-sell" hidden>
+        <div class="modal-cross-head">
+          <h3>Frequently Bought Together &amp; Picks</h3>
+        </div>
+        <div id="modal-upsell-slot" class="modal-upsell-slot"></div>
+        <div id="modal-cross-grid" class="modal-cross-grid"></div>
+      </div>
+
+      <!-- Reviews list -->
+      <div class="reviews-section">
+        <h3>Reader Reviews</h3>
+        <ul id="reviews-list" class="reviews-list">
+          <li class="reviews-loading">Loading reviews…</li>
+        </ul>
+      </div>
+
+      <!-- Submit a review form -->
+      <div class="review-form-section">
+        <h3>Leave a Review</h3>
+        <form id="review-form" novalidate>
+          <div class="form-group">
+            <label for="reviewer-name">Your Name</label>
+            <input type="text" id="reviewer-name" placeholder="e.g. John" maxlength="60" required />
+          </div>
+          <div class="form-group">
+            <label>Your Rating</label>
+            <div class="star-picker" id="star-picker" role="radiogroup" aria-label="Rating">
+              <button type="button" data-star="1" aria-label="1 star">★</button>
+              <button type="button" data-star="2" aria-label="2 stars">★</button>
+              <button type="button" data-star="3" aria-label="3 stars">★</button>
+              <button type="button" data-star="4" aria-label="4 stars">★</button>
+              <button type="button" data-star="5" aria-label="5 stars">★</button>
+            </div>
+            <input type="hidden" id="selected-rating" value="" />
+          </div>
+          <div class="form-group">
+            <label for="review-comment">Your Review</label>
+            <textarea id="review-comment" rows="3" placeholder="What did you think of this book?" maxlength="500" required></textarea>
+          </div>
+          <p id="review-form-error" class="form-error"></p>
+          <button type="submit" id="review-submit-btn" class="submit-review-btn">Submit Review</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SAMPLE READING MODAL -->
+  <div id="sample-reader-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="sample-title">
+    <div class="modal-box sample-reader-box" id="sample-reader-box">
+      <button id="sample-close" class="modal-close" aria-label="Close">&times;</button>
+      <div class="sample-header">
+        <div>
+          <span id="sample-category" class="book-category"></span>
+          <h2 id="sample-title" class="sample-title"></h2>
+          <p id="sample-author" class="sample-author"></p>
+        </div>
+        <div class="sample-reader-controls" aria-label="Reading display controls">
+          <button type="button" id="sample-font-dec" title="Decrease font size">A-</button>
+          <button type="button" id="sample-font-inc" title="Increase font size">A+</button>
+          <button type="button" id="sample-theme-btn" title="Switch reading theme">Sepia</button>
+        </div>
+      </div>
+      <div id="sample-excerpt-body" class="sample-excerpt-body">Loading sample…</div>
+      <div class="sample-footer">
+        <span id="sample-price-label" class="sample-price-label"></span>
+        <button type="button" id="sample-buy-btn" class="add-to-cart-btn">Add Full Book to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PURCHASE & PAYMENT TRACKING MODAL -->
+  <div id="track-order-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="track-modal-title">
+    <div class="modal-box track-modal-box">
+      <button id="track-close" class="modal-close" aria-label="Close">&times;</button>
+      <h2 id="track-modal-title">📦 Purchase &amp; Payment Tracking</h2>
+      <p class="track-modal-sub">Track delivery progress and payment receipt using your Order # or Transaction ID.</p>
+
+      <form id="track-order-form" class="track-order-form" novalidate>
+        <input type="text" id="track-order-ref" placeholder="Order # (e.g. 17) or TXN-..." required />
+        <input type="tel" id="track-order-phone" placeholder="Phone (or last 4+ digits)" required />
+        <button type="submit" id="track-submit-btn" class="primary-track-btn">Track</button>
+      </form>
+      <p id="track-error" class="form-error"></p>
+
+      <div id="track-result" class="track-result" hidden></div>
+    </div>
+  </div>
+
+  <!-- ORDER RECEIPT MODAL -->
+  <div id="order-receipt-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="receipt-title">
+    <div class="modal-box receipt-box">
+      <button id="receipt-close" class="modal-close" aria-label="Close">&times;</button>
+      <div class="receipt-header">
+        <span class="receipt-check">✓</span>
+        <h2 id="receipt-title">Order Confirmed!</h2>
+        <p id="receipt-sub" class="receipt-sub"></p>
+      </div>
+      <div id="receipt-body" class="receipt-body"></div>
+      <div class="receipt-actions">
+        <button type="button" id="receipt-view-orders" class="receipt-btn secondary">View My Orders</button>
+        <button type="button" id="receipt-continue" class="receipt-btn primary">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. FOOTER: Bottom of the page -->
+  <footer>
+    <p>&copy; 2026 BookShelf Store. All rights reserved.</p>
+  </footer>
+
+  <!-- =====================================================
+       BOTTOM NAVIGATION BAR — 4 app-style tabs
+       Home | Filter | Cart | Account
+  ====================================================== -->
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Main navigation">
+
+    <!-- HOME: scroll to top and reset filters -->
+    <button class="bnav-btn active" id="bnav-home" data-tab="home" type="button" aria-label="Home">
+      <span class="bnav-icon">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <circle cx="12" cy="12" r="11" fill="currentColor"/>
+          <path d="M12 5.2L5.3 10.6a.75.75 0 0 0 .94 1.17L12 7.13l5.76 4.64a.75.75 0 1 0 .94-1.17L12 5.2zm0 3.2L7 12.4V17a1 1 0 0 0 1 1h2.3v-4.2h3.4V18H16a1 1 0 0 0 1-1v-4.6l-5-4z" fill="#ffffff"/>
+        </svg>
+      </span>
+      <span class="bnav-label">Home</span>
+    </button>
+
+    <!-- FILTER: open the category / price filter panel -->
+    <button class="bnav-btn" id="bnav-filter" data-tab="filter" type="button" aria-label="Filter books">
+      <span class="bnav-icon">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
+          <line x1="3.5" y1="6" x2="20.5" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="7.5" cy="6" r="2.5" fill="#ffffff" stroke="currentColor" stroke-width="2"/>
+          <line x1="3.5" y1="12" x2="20.5" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="16.5" cy="12" r="2.5" fill="#ffffff" stroke="currentColor" stroke-width="2"/>
+          <line x1="3.5" y1="18" x2="20.5" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="10.5" cy="18" r="2.5" fill="#ffffff" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </span>
+      <span class="bnav-label">Filter</span>
+    </button>
+
+    <!-- CART: open the shopping cart drawer -->
+    <button class="bnav-btn" id="bnav-cart" data-tab="cart" type="button" aria-label="Cart">
+      <span class="bnav-icon">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
+          <path d="M2.5 5h2.7l2.1 9.5h11.3l1.9-7H6.2" stroke="#0c1248" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="#eceae6"/>
+          <path d="M2.5 5h2.7l2.1 9.5h11.3" stroke="#0b4f6c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="6.8" y1="16.8" x2="18.6" y2="16.8" stroke="#0c1248" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="9" cy="19.8" r="1.7" fill="#0b4f6c" stroke="#0c1248" stroke-width="1.4"/>
+          <circle cx="16.5" cy="19.8" r="1.7" fill="#0b4f6c" stroke="#0c1248" stroke-width="1.4"/>
+          <circle cx="13.5" cy="6.8" r="4.6" fill="#1ab84a" stroke="#0c1248" stroke-width="1.5"/>
+          <path d="M11.6 6.8l1.3 1.4 2.5-2.6" stroke="#0c1248" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="bnav-label">Cart</span>
+      <span class="bnav-badge" id="bnav-cart-badge">0</span>
+    </button>
+
+    <!-- USER ACCOUNT: profile / account panel -->
+    <button class="bnav-btn" id="bnav-account" data-tab="account" type="button" aria-label="My account">
+      <span class="bnav-icon">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+          <circle cx="12" cy="7.5" r="4.2"/>
+          <path d="M4.5 19.2c0-3.6 3.3-6 7.5-6s7.5 2.4 7.5 6c0 .9-.7 1.6-1.6 1.6H6.1c-.9 0-1.6-.7-1.6-1.6z"/>
+        </svg>
+      </span>
+      <span class="bnav-label">Account</span>
+    </button>
+
+  </nav>
+
+  <!-- =====================================================
+       FILTER PANEL (slide up from bottom)
+  ====================================================== -->
+  <div class="bottom-panel" id="filter-panel" role="dialog" aria-modal="true" aria-label="Filter books">
+    <div class="bottom-panel-handle"></div>
+    <div class="bottom-panel-header">
+      <h2>Filter Books</h2>
+      <button class="bottom-panel-close" id="filter-panel-close" aria-label="Close filter">✕</button>
+    </div>
+
+    <div class="filter-panel-body">
+      <h3 class="filter-section-title">Category</h3>
+      <div class="filter-chip-group" id="filter-chip-category">
+        <button class="filter-chip active" data-category="all">All</button>
+        <button class="filter-chip" data-category="Fiction">Fiction</button>
+        <button class="filter-chip" data-category="Sci-Fi">Sci-Fi</button>
+        <button class="filter-chip" data-category="Self-Help">Self-Help</button>
+        <button class="filter-chip" data-category="Mystery">Mystery</button>
+        <button class="filter-chip" data-category="Biography">Biography</button>
+        <button class="filter-chip" data-category="History">History</button>
+        <button class="filter-chip" data-category="Comics">Comics</button>
+      </div>
+
+      <h3 class="filter-section-title">Price Range</h3>
+      <div class="price-range-group">
+        <label>Up to: <strong id="price-label">₹500</strong></label>
+        <input type="range" id="price-slider" min="0" max="500" value="500" step="5" />
+      </div>
+
+      <h3 class="filter-section-title">Sort &amp; Availability</h3>
+      <div class="panel-filter-extras">
+        <select id="panel-sort-select" class="panel-sort-select" aria-label="Sort books">
+          <option value="featured">Featured</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="rating_desc">Top Rated</option>
+          <option value="newest">Newest Arrivals</option>
+        </select>
+        <label class="panel-instock-check">
+          <input type="checkbox" id="panel-instock-toggle" />
+          <span>Show In-Stock Books Only</span>
+        </label>
+      </div>
+
+      <div class="filter-panel-actions">
+        <button class="reset-filter-btn" id="reset-filter-btn" type="button">Reset</button>
+        <button class="apply-filter-btn" id="apply-filter-btn" type="button">Apply Filters</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       ACCOUNT PANEL
+  ====================================================== -->
+  <div class="bottom-panel" id="account-panel" role="dialog" aria-modal="true" aria-label="My account">
+    <div class="bottom-panel-handle"></div>
+    <div class="bottom-panel-header">
+      <h2>👤 My Account</h2>
+      <button class="bottom-panel-close" id="account-panel-close" aria-label="Close account">✕</button>
+    </div>
+
+    <div class="account-body">
+      <div class="account-avatar">👤</div>
+      <p class="account-name" id="account-name-display">Guest Reader</p>
+      <p class="account-sub" id="account-sub-display">Login or create an account to save your details</p>
+
+      <!-- Shown when signed out -->
+      <div class="account-auth-actions" id="account-auth-actions">
+        <a href="auth.html?tab=signin" class="account-auth-btn">Login</a>
+        <a href="auth.html?tab=signup" class="account-auth-btn secondary">Sign Up</a>
+      </div>
+
+      <!-- Shown when signed in -->
+      <div class="account-details" id="account-details" hidden>
+        <div class="account-detail-row">
+          <span>Username</span>
+          <strong id="account-username-val">—</strong>
+        </div>
+        <div class="account-detail-row">
+          <span>Email</span>
+          <strong id="account-email-val">—</strong>
+        </div>
+        <div class="account-detail-row">
+          <span>Phone</span>
+          <strong id="account-phone-val">—</strong>
+        </div>
+        <button type="button" class="signout-btn" id="signout-btn">Sign Out</button>
+      </div>
+
+      <div class="account-stats" id="account-stats">
+        <!-- filled by JS -->
+      </div>
+
+      <div class="account-tabs" id="account-tabs">
+        <button type="button" class="account-tab-btn active" data-acc-tab="orders">📦 My Orders</button>
+        <button type="button" class="account-tab-btn" data-acc-tab="wishlist">♥ Wishlist</button>
+      </div>
+
+      <div class="account-tab-content" id="account-orders-list"></div>
+      <div class="account-tab-content" id="account-wishlist-list" hidden></div>
+    </div>
+  </div>
+
+  <!-- Overlay backdrop for panels -->
+  <div class="panel-backdrop" id="panel-backdrop"></div>
+
+  <!-- Frontend JavaScript (loads books from /api/books) -->
+  <script src="js/app.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/bottom-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Orders | Book Store</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-container">
+      <a href="/" class="logo" aria-label="Book Store Home">
+        <img src="images/logos/bookstore-logo.png" alt="Book Store" class="brand-logo-img" />
+      </a>
+      <span class="admin-badge">Admin Panel</span>
+      <a href="/" class="back-link">← Back to Store</a>
+    </div>
+  </header>
+
+  <main class="admin-main">
+
+    <!-- Page Title & Summary Cards -->
+    <div class="admin-title-row">
+      <h1>Orders &amp; Payment History</h1>
+      <a href="/" class="cta-button">← Back to Store</a>
+    </div>
+
+    <!-- Summary Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <p class="stat-label">Total Orders</p>
+        <p class="stat-value" id="stat-total-orders">—</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Total Revenue</p>
+        <p class="stat-value" id="stat-total-revenue">—</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Books Sold</p>
+        <p class="stat-value" id="stat-books-sold">—</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Low / Out Stock</p>
+        <p class="stat-value" id="stat-low-stock">—</p>
+      </div>
+    </div>
+
+    <!-- Manage Books (Full CRUD) -->
+    <h2 class="section-heading">Manage Books</h2>
+    <section class="manage-books-section">
+      <form id="book-form" class="book-form">
+        <input type="hidden" id="book-edit-id" value="" />
+
+        <div class="book-form-grid">
+          <div class="form-field">
+            <label for="book-title">Title *</label>
+            <input type="text" id="book-title" placeholder="e.g. Sapiens" required />
+          </div>
+
+          <div class="form-field">
+            <label for="book-author">Author *</label>
+            <input type="text" id="book-author" placeholder="e.g. Yuval Noah Harari" required />
+          </div>
+
+          <div class="form-field">
+            <label for="book-category">Category *</label>
+            <select id="book-category" required>
+              <option value="Fiction">Fiction</option>
+              <option value="Sci-Fi">Sci-Fi</option>
+              <option value="Self-Help">Self-Help</option>
+              <option value="Mystery">Mystery</option>
+              <option value="Biography">Biography</option>
+              <option value="History">History</option>
+              <option value="Comics">Comics</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="book-price">Selling Price (₹) *</label>
+            <input type="number" id="book-price" step="1" min="1" placeholder="e.g. 325" required />
+          </div>
+
+          <div class="form-field">
+            <label for="book-original-price">Original MRP (₹, for Sale Badge)</label>
+            <input type="number" id="book-original-price" step="1" min="0" placeholder="Optional e.g. 390" />
+          </div>
+
+          <div class="form-field">
+            <label for="book-stock">Stock Quantity *</label>
+            <input type="number" id="book-stock" step="1" min="0" value="25" required />
+          </div>
+
+          <div class="form-field">
+            <label for="book-isbn">Real Book ISBN (auto-fetches cover)</label>
+            <input type="text" id="book-isbn" placeholder="e.g. 9780062316097" />
+          </div>
+
+          <div class="form-field">
+            <label for="book-cover">Or Cover Image URL / Path</label>
+            <input type="text" id="book-cover" placeholder="Optional if ISBN is entered" />
+          </div>
+
+          <div class="form-field form-field-full">
+            <label for="book-description">Synopsis / Description</label>
+            <textarea id="book-description" rows="2" placeholder="Short summary shown in the book details modal..." maxlength="1000"></textarea>
+          </div>
+
+          <div class="form-field form-field-full">
+            <label for="book-sample">Sample Reading Excerpt (Chapter 1 Preview)</label>
+            <textarea id="book-sample" rows="3" placeholder="Optional custom sample chapter excerpt shown in Read Sample modal..." maxlength="4000"></textarea>
+          </div>
+        </div>
+
+        <p id="book-form-message" class="book-form-message"></p>
+
+        <div class="book-form-actions">
+          <button type="submit" id="book-submit-btn" class="primary-btn">Add Book</button>
+          <button type="button" id="book-cancel-btn" class="secondary-btn" hidden>Cancel Edit</button>
+        </div>
+      </form>
+
+      <div class="admin-table-toolbar">
+        <input type="search" id="admin-book-search" placeholder="Filter books by title, author, or category..." />
+      </div>
+
+      <div class="table-wrap">
+        <table class="payment-table">
+          <thead>
+            <tr>
+              <th>Cover</th>
+              <th>Title</th>
+              <th>Author</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-books-body">
+            <tr>
+              <td colspan="7" class="loading-msg">Loading catalog...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Payment History Table -->
+    <div class="orders-heading-row">
+      <h2 class="section-heading">Payment History</h2>
+      <div class="admin-order-filters">
+        <input type="search" id="admin-payment-search" placeholder="Search TXN ID or Order #..." />
+        <select id="admin-payment-filter" aria-label="Filter payments by status">
+          <option value="all">All Payment Statuses</option>
+          <option value="Paid">Paid</option>
+          <option value="Pending">Pending</option>
+          <option value="Refunded">Refunded</option>
+        </select>
+      </div>
+    </div>
+    <section class="payments-section">
+      <div class="table-wrap">
+        <table class="payment-table">
+          <thead>
+            <tr>
+              <th>Transaction ID</th>
+              <th>Order</th>
+              <th>Date</th>
+              <th>Method</th>
+              <th>Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="payment-history-body">
+            <tr>
+              <td colspan="6" class="loading-msg">Loading payment history...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Orders Table -->
+    <div class="orders-heading-row">
+      <h2 class="section-heading">Order Details</h2>
+      <div class="admin-order-filters">
+        <input type="search" id="admin-order-search" placeholder="Search order #, name, phone..." />
+        <select id="admin-order-status-filter" aria-label="Filter orders by status">
+          <option value="all">All Statuses</option>
+          <option value="Placed">Placed</option>
+          <option value="Packed">Packed</option>
+          <option value="Shipped">Shipped</option>
+          <option value="Delivered">Delivered</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+      </div>
+    </div>
+    <section class="orders-section">
+      <div id="orders-container">
+        <p class="loading-msg">Loading orders...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 BookShelf Store — Admin Panel</p>
+  </footer>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

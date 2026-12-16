@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Sign Up | Book Store</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container auth-header">
+      <a href="/" class="logo" aria-label="Book Store Home">
+        <img src="images/logos/bookstore-logo.png" alt="Book Store" class="brand-logo-img" />
+      </a>
+      <a href="/" class="header-action-btn">← Back to Store</a>
+    </div>
+  </header>
+
+  <!-- Centered Auth Card -->
+  <main class="auth-main">
+    <section class="auth-card" aria-label="Account authentication">
+
+      <div class="auth-intro">
+        <h1>Welcome to BookShelf</h1>
+        <p>Login or create an account with your username, email, and phone number.</p>
+      </div>
+
+      <!-- Continue with Google Button -->
+      <div id="google-auth-wrap" class="google-auth-wrap">
+        <button type="button" id="google-signin-btn" class="google-btn">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+        <div id="google-gsi-container" class="google-gsi-container" hidden></div>
+      </div>
+
+      <div class="auth-divider"><span>or</span></div>
+
+      <!-- Tab Switcher -->
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" id="tab-signin" role="tab" aria-selected="true">
+          Login
+        </button>
+        <button type="button" class="auth-tab" id="tab-signup" role="tab" aria-selected="false">
+          Sign Up
+        </button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="signin-form" class="auth-form" novalidate>
+        <div class="auth-field">
+          <label for="signin-identifier">Email or Phone Number</label>
+          <input
+            type="text"
+            id="signin-identifier"
+            placeholder="e.g. arjun@example.com or +91 98765 43210"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="auth-field">
+          <label for="signin-password">Password</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="signin-password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" class="toggle-pw-btn" data-target="signin-password" aria-label="Show password">Show</button>
+          </div>
+        </div>
+
+        <p id="signin-error" class="auth-message error" role="alert"></p>
+
+        <button type="submit" id="signin-submit" class="auth-submit-btn">Login</button>
+
+        <p class="auth-switch-hint">
+          New to BookShelf? <button type="button" class="link-btn" id="goto-signup">Create an account</button>
+        </p>
+      </form>
+
+      <!-- SIGN UP FORM -->
+      <form id="signup-form" class="auth-form" hidden novalidate>
+        <div class="auth-field">
+          <label for="signup-username">Username</label>
+          <input
+            type="text"
+            id="signup-username"
+            placeholder="e.g. arjun_reads"
+            minlength="2"
+            maxlength="40"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="auth-field">
+          <label for="signup-email">Email Address</label>
+          <input
+            type="email"
+            id="signup-email"
+            placeholder="e.g. arjun@example.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="auth-field">
+          <label for="signup-phone">Phone Number</label>
+          <input
+            type="tel"
+            id="signup-phone"
+            placeholder="e.g. +91 98765 43210"
+            autocomplete="tel"
+            required
+          />
+        </div>
+
+        <div class="auth-field">
+          <label for="signup-password">Password</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="signup-password"
+              placeholder="At least 6 characters"
+              minlength="6"
+              autocomplete="new-password"
+              required
+            />
+            <button type="button" class="toggle-pw-btn" data-target="signup-password" aria-label="Show password">Show</button>
+          </div>
+        </div>
+
+        <p id="signup-error" class="auth-message error" role="alert"></p>
+
+        <button type="submit" id="signup-submit" class="auth-submit-btn">Create Account</button>
+
+        <p class="auth-switch-hint">
+          Already have an account? <button type="button" class="link-btn" id="goto-signin">Login</button>
+        </p>
+      </form>
+
+    </section>
+  </main>
+
+  <!-- Demo Google Account Picker Modal (used when GOOGLE_CLIENT_ID is not set) -->
+  <div id="google-modal" class="google-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="google-modal-title" hidden>
+    <div class="google-modal-card">
+      <button type="button" id="google-modal-close" class="google-modal-close" aria-label="Close">✕</button>
+      <div class="google-modal-head">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+        </svg>
+        <h2 id="google-modal-title">Choose a Google Account</h2>
+        <p>to continue to BookShelf Store</p>
+      </div>
+
+      <div class="google-account-list">
+        <button type="button" class="google-account-item" data-name="Arjun Sharma" data-email="arjun.sharma@gmail.com">
+          <span class="google-avatar" style="background:#8c3b1a;">A</span>
+          <span class="google-acct-info">
+            <strong>Arjun Sharma</strong>
+            <span>arjun.sharma@gmail.com</span>
+          </span>
+        </button>
+
+        <button type="button" class="google-account-item" data-name="Priya Nair" data-email="priya.nair@gmail.com">
+          <span class="google-avatar" style="background:#0b4f6c;">P</span>
+          <span class="google-acct-info">
+            <strong>Priya Nair</strong>
+            <span>priya.nair@gmail.com</span>
+          </span>
+        </button>
+      </div>
+
+      <form id="google-custom-form" class="google-custom-form" novalidate>
+        <p class="google-custom-label">Or use another Google email</p>
+        <input type="text" id="google-custom-name" placeholder="Your Name (e.g. Riya Verma)" required />
+        <input type="email" id="google-custom-email" placeholder="yourname@gmail.com" required />
+        <p id="google-modal-error" class="auth-message error"></p>
+        <button type="submit" class="auth-submit-btn">Continue</button>
+      </form>
+
+      <p class="google-demo-note">Demo Google chooser active. Set <code>GOOGLE_CLIENT_ID</code> to enable live Google OAuth.</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 BookShelf Store. All rights reserved.</p>
+  </footer>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

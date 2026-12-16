@@ -1,0 +1,721 @@
+/* =============================================
+   BOOK DETAIL MODAL
+   ============================================= */
+
+/* Dark overlay behind the modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 220;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* The white box in the center */
+.modal-box {
+  background-color: #ffffff;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 1.75rem;
+  position: relative;
+}
+
+/* Close button (×) */
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.75rem;
+  cursor: pointer;
+  color: #6b5e54;
+  line-height: 1;
+}
+
+/* Top section: cover image + book info side-by-side */
+.modal-top {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.modal-cover {
+  width: 130px;
+  min-width: 130px;
+  height: 190px;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #6b5e54;
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.modal-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.modal-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.modal-title {
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.modal-author {
+  color: #6b5e54;
+  font-size: 0.95rem;
+}
+
+.modal-avg-rating {
+  font-size: 1.1rem;
+  color: #b45309;
+}
+
+.modal-avg-rating .stars {
+  color: #f59e0b;
+  letter-spacing: 2px;
+}
+
+.modal-price {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-top: 0.25rem;
+}
+
+.modal-stock {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.modal-stock.in { color: #166534; }
+.modal-stock.low { color: #b45309; }
+.modal-stock.out { color: #991b1b; }
+
+.modal-description {
+  font-size: 0.92rem;
+  color: #463d38;
+  line-height: 1.5;
+}
+
+.modal-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.35rem;
+}
+
+.modal-sample-btn {
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid #fed7aa;
+  background-color: #fff7ed;
+  color: #9a3412;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modal-wishlist-btn {
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid #d6cdc2;
+  background-color: #faf7f2;
+  color: #2b2623;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modal-wishlist-btn.saved {
+  color: #dc2626;
+  border-color: #fecaca;
+  background-color: #fef2f2;
+}
+
+/* Order Receipt Modal */
+.receipt-box {
+  max-width: 480px;
+}
+
+.receipt-header {
+  text-align: center;
+  margin-bottom: 1.1rem;
+}
+
+.receipt-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: #dcfce7;
+  color: #166534;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.receipt-sub {
+  font-size: 0.86rem;
+  color: #6b5e54;
+}
+
+.receipt-items {
+  list-style: none;
+  border-top: 1px solid #e6dfd5;
+  border-bottom: 1px solid #e6dfd5;
+  padding: 0.75rem 0;
+  margin-bottom: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.receipt-items li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.92rem;
+}
+
+.receipt-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.receipt-meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.88rem;
+}
+
+.receipt-meta-row span {
+  color: #6b5e54;
+}
+
+.receipt-meta-row strong {
+  text-align: right;
+}
+
+.receipt-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.receipt-btn {
+  flex: 1;
+  padding: 0.65rem 1rem;
+  border-radius: 7px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.receipt-btn.primary {
+  background-color: #8c3b1a;
+  color: #ffffff;
+  border: none;
+}
+
+.receipt-btn.secondary {
+  background-color: #faf7f2;
+  color: #2b2623;
+  border: 1px solid #d6cdc2;
+}
+
+/* Modal Cross-Sell & Upsell */
+.modal-cross-sell {
+  border-top: 1px solid #e6dfd5;
+  padding-top: 1.1rem;
+  margin-top: 1.1rem;
+}
+
+.modal-cross-head h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.75rem;
+}
+
+.modal-upsell-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 9px;
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.modal-upsell-card strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.modal-upsell-card span:last-child {
+  font-size: 0.82rem;
+  color: #6b5e54;
+}
+
+.upsell-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #9a3412;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.modal-cross-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.6rem;
+}
+
+.modal-cross-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #faf7f2;
+  border: 1px solid #e6dfd5;
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+}
+
+.modal-cross-item strong {
+  display: block;
+  font-size: 0.85rem;
+}
+
+.modal-cross-item span {
+  font-size: 0.78rem;
+  color: #6b5e54;
+}
+
+.modal-cross-add {
+  background-color: #8c3b1a;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Sample Reader Modal */
+.sample-reader-box {
+  max-width: 640px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sample-reader-box[data-theme="sepia"] {
+  background-color: #f6eed9;
+  color: #3b2f23;
+}
+
+.sample-reader-box[data-theme="dark"] {
+  background-color: #1f1c1a;
+  color: #ece5dc;
+}
+
+.sample-reader-box[data-theme="dark"] .modal-close,
+.sample-reader-box[data-theme="dark"] .sample-author {
+  color: #c2b6aa;
+}
+
+.sample-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-right: 2rem;
+  border-bottom: 1px solid #e6dfd5;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.sample-title {
+  font-size: 1.25rem;
+  margin-top: 0.15rem;
+}
+
+.sample-author {
+  font-size: 0.88rem;
+  color: #6b5e54;
+}
+
+.sample-reader-controls {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.sample-reader-controls button {
+  background-color: #faf7f2;
+  color: #2b2623;
+  border: 1px solid #d6cdc2;
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sample-excerpt-body {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.85;
+  white-space: pre-line;
+  max-height: 50vh;
+  overflow-y: auto;
+  padding: 0.5rem 0.25rem;
+}
+
+.sample-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  border-top: 1px solid #e6dfd5;
+  padding-top: 0.9rem;
+  margin-top: 1rem;
+}
+
+.sample-price-label {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* Purchase & Payment Tracking Modal */
+.track-modal-box {
+  max-width: 560px;
+}
+
+.track-modal-sub {
+  font-size: 0.88rem;
+  color: #6b5e54;
+  margin: 0.25rem 0 1rem;
+}
+
+.track-order-form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+.track-order-form input {
+  flex: 1;
+  min-width: 150px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #d6cdc2;
+  border-radius: 7px;
+  font-size: 0.9rem;
+}
+
+.primary-track-btn {
+  background-color: #8c3b1a;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  padding: 0.55rem 1.15rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tracker-card {
+  background-color: #faf7f2;
+  border: 1px solid #e6dfd5;
+  border-radius: 10px;
+  padding: 1rem;
+  margin: 0.85rem 0;
+}
+
+.tracker-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+}
+
+.tracker-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.3rem;
+  color: #9e8f85;
+}
+
+.tracker-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #d6cdc2;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.tracker-step.done {
+  color: #166534;
+}
+
+.tracker-step.done .tracker-dot {
+  border-color: #16a34a;
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.tracker-step.current .tracker-dot {
+  border-color: #8c3b1a;
+  background-color: #8c3b1a;
+  color: #ffffff;
+}
+
+.tracker-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.tracker-cancelled-banner {
+  background-color: #fee2e2;
+  color: #991b1b;
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.payment-tracking-box {
+  background-color: #faf7f2;
+  border: 1px solid #e6dfd5;
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.payment-tracking-box h3 {
+  font-size: 0.96rem;
+  margin-bottom: 0.25rem;
+}
+
+.pay-status-pill {
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+}
+
+.pay-status-pill.paid { background-color: #dcfce7; color: #166534; }
+.pay-status-pill.pending { background-color: #fef3c7; color: #92400e; }
+.pay-status-pill.refunded { background-color: #fee2e2; color: #991b1b; }
+
+/* =============================================
+   REVIEWS LIST
+   ============================================= */
+.reviews-section,
+.review-form-section {
+  border-top: 1px solid #e6dfd5;
+  padding-top: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.reviews-section h3,
+.review-form-section h3 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.reviews-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.reviews-loading,
+.reviews-empty {
+  color: #6b5e54;
+  font-size: 0.95rem;
+}
+
+.review-item {
+  background-color: #faf7f2;
+  border: 1px solid #e6dfd5;
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.review-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.review-stars {
+  color: #f59e0b;
+  letter-spacing: 1px;
+}
+
+.review-date {
+  font-size: 0.8rem;
+  color: #9e8f85;
+  margin-left: auto;
+}
+
+.review-comment {
+  font-size: 0.9rem;
+  color: #2b2623;
+  line-height: 1.6;
+}
+
+/* =============================================
+   REVIEW SUBMISSION FORM
+   ============================================= */
+.review-form-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+  padding: 0.6rem 0.85rem;
+  border: 1px solid #d6cdc2;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: 2px solid #b45309;
+  border-color: transparent;
+}
+
+/* Interactive star picker */
+.star-picker {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.star-picker button {
+  background: none;
+  border: none;
+  font-size: 1.75rem;
+  cursor: pointer;
+  color: #d6cdc2;
+  padding: 0;
+  line-height: 1;
+  transition: color 0.1s;
+}
+
+.star-picker button.active {
+  color: #f59e0b;
+}
+
+.form-error {
+  color: #8c3b1a;
+  font-size: 0.875rem;
+  min-height: 1.2em;
+}
+
+.submit-review-btn {
+  background-color: #8c3b1a;
+  color: #ffffff;
+  border: none;
+  padding: 0.7rem 1.4rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.submit-review-btn:hover {
+  background-color: #6f2d13;
+}
+
+.submit-review-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Star rating shown on book cards */
+.book-rating {
+  font-size: 0.8rem;
+  color: #f59e0b;
+  margin-top: auto;
+  margin-bottom: 0.4rem;
+}
+
+.view-reviews-btn {
+  background-color: #faf7f2;
+  color: #8c3b1a;
+  border: 1px solid #d6cdc2;
+  border-radius: 6px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.view-reviews-btn:hover {
+  background-color: #f0e8dc;
+  border-color: #8c3b1a;
+}
