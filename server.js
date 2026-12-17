@@ -6,6 +6,15 @@ const db = require("./database");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Allow requests from a separate frontend host (e.g. Vercel)
+app.use((req, res, next) => {
+  res.header("Access-Control-Allow-Origin", "*");
+  res.header("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+  if (req.method === "OPTIONS") return res.sendStatus(204);
+  next();
+});
+
 // Allow Express to read JSON bodies sent by the frontend
 app.use(express.json());
 
